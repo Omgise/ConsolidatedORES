@@ -1,95 +1,59 @@
 package com.thorfusion.consolidatedores;
 
-import mekanism.api.gas.GasRegistry;
-import mekanism.api.gas.GasStack;
+import cpw.mods.fml.common.Loader;
+import java.util.List;
 import mekanism.api.recipe.RecipeHelper;
-import mekanism.api.util.StackUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraftforge.oredict.OreDictionary;
-import com.thorfusion.consolidatedores.consolidatedoresTypes;
-
-
 
 public class consolidatedoresRecipes {
     public static void init() {
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("clumpCopper").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("clumpGold").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("clumpIron").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("clumpLead").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("clumpTin").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("clumpOsmium").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("clumpSilver").get(0), 3));
+        boolean mekanism = Loader.isModLoaded("Mekanism");
+        for (consolidatedoresTypes type : consolidatedoresTypes.values()) {
+            int meta = type.ordinal();
+            String metal = type.getOredictName();
+            ItemStack nuggets = output("nugget" + metal, 3);
+            ItemStack clumps = mekanism ? output("clump" + metal, 3) : null;
+            ItemStack ingot = mekanism ? output("ingot" + metal, 1) : null;
 
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("clumpCopper").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("clumpGold").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("clumpIron").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("clumpLead").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("clumpTin").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("clumpOsmium").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("clumpSilver").get(0), 3));
-
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("clumpCopper").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("clumpGold").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("clumpIron").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("clumpLead").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("clumpTin").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("clumpOsmium").get(0), 3));
-        RecipeHelper.addPurificationChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("clumpSilver").get(0), 3));
-
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("ingotCopper").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("ingotGold").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("ingotIron").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("ingotLead").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("ingotTin").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("ingotOsmium").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresItems.Raw, 2, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("ingotSilver").get(0), 1));
-
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("ingotCopper").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("ingotGold").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("ingotIron").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("ingotLead").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("ingotTin").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("ingotOsmium").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 2, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("ingotSilver").get(0), 1));
-
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("ingotCopper").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("ingotGold").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("ingotIron").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("ingotLead").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("ingotTin").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("ingotOsmium").get(0), 1));
-        RecipeHelper.addEnrichmentChamberRecipe(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 2, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("ingotSilver").get(0), 1));
-
-        for (ItemStack ore : OreDictionary.getOres("oreCinnabar")) {
-            RecipeHelper.addEnrichmentChamberRecipe(StackUtils.size(ore, 1), StackUtils.size(OreDictionary.getOres("dustCinnabar").get(0), 2));
+            for (ItemStack input : new ItemStack[] {
+                    new ItemStack(consolidatedoresItems.Raw, 1, meta),
+                    new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, meta),
+                    new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, meta)}) {
+                if (nuggets != null) {
+                    FurnaceRecipes.smelting().func_151394_a(input.copy(), nuggets.copy(), 1.0F);
+                }
+                input.stackSize = 2;
+                if (clumps != null) {
+                    RecipeHelper.addPurificationChamberRecipe(input.copy(), clumps.copy());
+                }
+                if (ingot != null) {
+                    RecipeHelper.addEnrichmentChamberRecipe(input.copy(), ingot.copy());
+                }
+            }
         }
 
+        if (mekanism) {
+            ItemStack dust = output("dustCinnabar", 2);
+            if (dust != null) {
+                for (ItemStack ore : OreDictionary.getOres("oreCinnabar")) {
+                    ItemStack input = ore.copy();
+                    input.stackSize = 1;
+                    RecipeHelper.addEnrichmentChamberRecipe(input, dust.copy());
+                }
+            }
+        }
+    }
 
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresItems.Raw, 1, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetCopper").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresItems.Raw, 1, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetGold").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresItems.Raw, 1, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetIron").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresItems.Raw, 1, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetLead").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresItems.Raw, 1, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetTin").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresItems.Raw, 1, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetOsmium").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresItems.Raw, 1, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetSilver").get(0), 3), 1.0F);
-
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetCopper").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetGold").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetIron").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetLead").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetTin").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetOsmium").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoor, 1, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetSilver").get(0), 3), 1.0F);
-
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, consolidatedoresTypes.COPPER.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetCopper").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, consolidatedoresTypes.GOLD.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetGold").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, consolidatedoresTypes.IRON.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetIron").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, consolidatedoresTypes.LEAD.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetLead").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, consolidatedoresTypes.TIN.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetTin").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, consolidatedoresTypes.OSMIUM.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetOsmium").get(0), 3), 1.0F);
-        FurnaceRecipes.smelting().func_151394_a(new ItemStack(consolidatedoresBlocks.OreBlockPoorDeepslate, 1, consolidatedoresTypes.SILVER.ordinal()), StackUtils.size(OreDictionary.getOres("nuggetSilver").get(0), 3), 1.0F);
-
-
+    // A pack may supply a clump for a metal without supplying its ingot or nugget.
+    private static ItemStack output(String key, int count) {
+        List<ItemStack> entries = OreDictionary.getOres(key);
+        if (entries.isEmpty()) {
+            return null;
+        }
+        ItemStack result = entries.get(0).copy();
+        result.stackSize = count;
+        return result;
     }
 }
